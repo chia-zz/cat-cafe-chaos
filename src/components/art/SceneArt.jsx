@@ -48,7 +48,7 @@ export function Sparkle({ className = '', style }) {
   );
 }
 
-/** 小圖示：時鐘、星星、暫停、喇叭 */
+/** 小圖示：時鐘、星星、暫停、喇叭、腳掌、小魚乾 */
 export function UiIcon({ name, className = '' }) {
   const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' };
   return (
@@ -76,6 +76,13 @@ export function UiIcon({ name, className = '' }) {
         <g {...p}>
           <path d="M4 9.5 h3.5 L12 5.5 v13 L7.5 14.5 H4 Z" />
           <path d="M16 9.5 l5 5 M21 9.5 l-5 5" />
+        </g>
+      )}
+      {name === 'fish' && (
+        <g {...p}>
+          <path d="M2.5 12 C6 6.5 13 6.5 16.5 12 C13 17.5 6 17.5 2.5 12 Z" />
+          <path d="M16.5 12 L21.5 7.5 V16.5 Z" />
+          <circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none" />
         </g>
       )}
       {name === 'paw' && (

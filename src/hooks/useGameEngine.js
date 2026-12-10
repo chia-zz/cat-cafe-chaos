@@ -7,6 +7,8 @@ import {
   resumeGame,
   selectOrder,
   serveOrder,
+  summonBlockReason,
+  summonLuckyCat,
   tick,
 } from '../utils/gameLogic.js';
 
@@ -93,6 +95,21 @@ export function useGameEngine({ onEffects } = {}) {
     clean: useCallback(() => commit(cleanSpill(stateRef.current)), [commit]),
     pause: useCallback(() => commit(pauseGame(stateRef.current)), [commit]),
     resume: useCallback(() => commit(resumeGame(stateRef.current)), [commit]),
+    /**
+     * 召喚招財貓：先確認可以召喚，再呼叫 pay()（扣小魚乾）；pay 回傳 false 就不召喚。
+     * 同步執行，確認與召喚之間 state 不會變。回傳 'ok' | 'unpaid' | 原因
+     */
+    summonLucky: useCallback(
+      (pay) => {
+        const s = stateRef.current;
+        const reason = summonBlockReason(s);
+        if (reason) return reason;
+        if (!pay()) return 'unpaid';
+        commit(summonLuckyCat(s));
+        return 'ok';
+      },
+      [commit],
+    ),
   };
 
   return { state, ...actions };

@@ -12,6 +12,8 @@ import {
   resumeGame,
   selectOrder,
   serveOrder,
+  summonBlockReason,
+  summonLuckyCat,
   tick,
   triggerEvent,
 } from '../src/utils/gameLogic.js';
@@ -371,5 +373,38 @@ describe('隨機事件', () => {
       expect(s.score).toBeGreaterThanOrEqual(0);
       expect(s.served).toBeGreaterThan(5);
     }
+  });
+});
+
+describe('召喚招財貓', () => {
+  const playing = (extra = {}) => ({ ...createInitialState(), status: 'playing', elapsed: 20, ...extra });
+
+  it('遊戲中可以召喚：開始招財貓、記次數、分數加倍', () => {
+    let s = stateWithOrders([makeOrder({ recipeId: 'americano', patience: 50 })], { status: 'playing', elapsed: 20 });
+    expect(summonBlockReason(s)).toBeNull();
+    s = summonLuckyCat(s);
+    expect(s.event.type).toBe('luckyCat');
+    expect(s.luckySummons).toBe(1);
+    expect(s.banner.key).toBe('summonLucky');
+    expect(s.effects.map((e) => e.type)).toContain('summon');
+    s = serveOrder(cook(s, 'americano'));
+    expect(s.score).toBe(200);
+  });
+
+  it('不在遊戲中、已有事件、次數用完、快打烊時不能召喚', () => {
+    expect(summonBlockReason(createInitialState())).toBe('notPlaying');
+    expect(summonBlockReason(playing({ status: 'paused' }))).toBe('notPlaying');
+    expect(summonBlockReason(triggerEvent(playing(), 'milkSpill'))).toBe('busy');
+    expect(summonBlockReason(playing({ luckySummons: GAME_CONFIG.luckySummon.maxPerRound }))).toBe('limit');
+    expect(summonBlockReason(playing({ elapsed: GAME_CONFIG.duration - 1 }))).toBe('tooLate');
+    const s = playing({ luckySummons: GAME_CONFIG.luckySummon.maxPerRound });
+    expect(summonLuckyCat(s)).toBe(s);
+  });
+
+  it('召喚的招財貓到期後可以再召喚', () => {
+    let s = summonLuckyCat(playing());
+    s = advance(s, 10.1, () => 0.99); // 亂數 0.99 → 不觸發隨機事件
+    expect(s.event).toBeNull();
+    expect(summonBlockReason(s)).toBeNull();
   });
 });

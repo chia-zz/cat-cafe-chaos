@@ -73,6 +73,14 @@ export const GAME_CONFIG = {
     quietLastSeconds: 5,
   },
 
+  /** 花小魚乾召喚招財貓（效果同隨機事件的招財貓） */
+  luckySummon: {
+    /** 每次花費的小魚乾 */
+    cost: 30,
+    /** 每局最多召喚幾次 */
+    maxPerRound: 2,
+  },
+
   /** 耐心表情門檻（%） */
   mood: {
     happyAbove: 60,

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { initPlatform } from './utils/platformBridge.js';
 import './styles/global.css';
 import './styles/animations.css';
 
@@ -20,4 +21,5 @@ async function mount() {
   );
 }
 
+initPlatform();
 mount();

@@ -91,6 +91,7 @@ scripts/
 tests/
   gameLogic.test.js      食譜判定、計分、超時、事件、重設、整局模擬
   storage.test.js        最高分儲存
+  shop.test.js           小魚乾錢包、品項表、付款流程（模擬／平台）
 ```
 
 ### 設計重點
@@ -134,6 +135,20 @@ npm run deploy
   - 測試：網址加上 `?player=名字`，例如 `http://localhost:5173/?player=Tester`。
   - 串接平台：SDK 取得身分後呼叫 `setPlayer({ name })`，畫面會自動更新。
 - 畫面切換只用 React state，不使用 `history.pushState`；目前也沒有設定 CSP，之後若要加，`connect-src` 需允許平台 API 網域。
+
+## 小魚乾與儲值（測試版）
+
+參照 mrt-squeeze 的鑽石儲值做法，遊戲貨幣為「小魚乾」。
+
+- **召喚招財貓**：遊戲中訂單區右上角的按鈕，花 30 小魚乾立刻召喚招財貓（效果同隨機事件：10 秒內基礎分數 ×2），每局最多 2 次。已有事件進行中、剩不到 5 秒時不能召喚；小魚乾不夠會暫停遊戲並打開商店。花費與次數在 `gameConfig.js` 的 `luckySummon`。
+
+- 開始畫面、暫停選單、結算畫面都有「小魚乾 ＋」膠囊，點下去開商店；遊戲中只能從暫停選單開，所以開商店時遊戲一定是暫停的。
+- 品項、初始贈送數量、付款逾時都在 `src/utils/shopConfig.js`；餘額讀寫只在 `src/utils/wallet.js`；跟平台的通訊只在 `src/utils/platformBridge.js`（平台 H5 SDK 複製在 `src/vendor/game-platform-sdk/`）。
+- 付款模式：
+  - **platform**：在平台外框裡（`shopConfig.js` 的 `platform.gameId` 填上後才會初始化 SDK，目前為空）。
+  - **mock**：網址加 `?mockPay=1`，或建置時設 `VITE_MOCK_PAY=1`（測試 APK 用）；點品項後出現「成功／失敗／取消」模擬按鈕。
+  - **none**：以上都不是時，點品項只顯示「請從遊戲平台開啟才能儲值」。
+- DEMO：沒有遊戲伺服器，付款成功由前端加小魚乾並存在 localStorage（`catCafeChaos.fish`），只能當測試用。
 
 ## 美術說明
 

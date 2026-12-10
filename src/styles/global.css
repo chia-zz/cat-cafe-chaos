@@ -1760,3 +1760,350 @@ svg {
     font-size: 0.74rem;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* 小魚乾膠囊與儲值商店                                                 */
+/* ------------------------------------------------------------------ */
+
+.fish-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 6px 4px 10px;
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  background: #d8ecf4;
+  box-shadow: var(--shadow);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: transform 0.08s ease;
+}
+
+.fish-pill:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.fish-pill .ui-icon {
+  width: 22px;
+  height: 22px;
+  color: #4f7f99;
+}
+
+.fish-pill-plus {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.start-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.pause-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result-fish {
+  position: absolute;
+  top: calc(var(--safe-top) + 12px);
+  right: calc(var(--safe-right) + 12px);
+  z-index: 3;
+}
+
+.overlay-shop {
+  z-index: 40;
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 12px) calc(var(--safe-bottom) + 12px)
+    calc(var(--safe-left) + 12px);
+}
+
+.shop-card {
+  position: relative;
+  width: min(100%, 380px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 18px 16px 16px;
+  background: var(--paper);
+  border: 3px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 rgba(92, 64, 51, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.shop-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.shop-title {
+  margin: 4px 44px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 1.35rem;
+}
+
+.shop-title .ui-icon {
+  width: 28px;
+  height: 28px;
+  color: #4f7f99;
+}
+
+.shop-balance {
+  margin: 0;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.shop-items {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.shop-item {
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: #e9f4f8;
+  box-shadow: 0 4px 0 var(--line);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.shop-item:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.shop-item-name {
+  font-size: 0.8rem;
+  color: var(--brown);
+}
+
+.shop-item-fish {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 900;
+  font-size: 1.05rem;
+}
+
+.shop-item-fish .ui-icon {
+  width: 22px;
+  height: 22px;
+  color: #4f7f99;
+}
+
+.shop-item-price {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--yellow);
+  border: 2px solid var(--line);
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.shop-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shop-message {
+  margin: 2px 0 0;
+  min-height: 1.5em;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.shop-message.tone-info {
+  color: var(--brown);
+}
+
+.shop-message.tone-ok {
+  color: #4e7d45;
+}
+
+.shop-message.tone-bad {
+  color: #b8453f;
+}
+
+.shop-mock {
+  width: 100%;
+  padding: 8px;
+  border: 2px dashed var(--caramel);
+  border-radius: 14px;
+}
+
+.shop-mock small {
+  color: var(--brown);
+}
+
+.shop-mock-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.shop-mock-buttons .btn {
+  flex: 1;
+  padding: 6px 8px;
+  min-height: 44px;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow);
+}
+
+.mock-success {
+  background: var(--sage);
+}
+
+.mock-failed {
+  background: var(--pink);
+}
+
+.mock-cancelled {
+  background: var(--cream);
+}
+
+.shop-test-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--caramel-dark);
+}
+
+/* 召喚招財貓按鈕（訂單區右上角） */
+.summon {
+  position: absolute;
+  z-index: 6;
+  top: 6px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.summon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 3px 10px 3px 4px;
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff1b8, var(--gold));
+  box-shadow: var(--shadow);
+  transition: transform 0.08s ease;
+}
+
+.summon-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+
+.summon-btn.is-blocked {
+  filter: saturate(0.4);
+}
+
+.summon-btn:disabled {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.summon-art.lucky-cat {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.summon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.summon-text strong {
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.summon-cost {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.summon-cost .ui-icon {
+  width: 16px;
+  height: 16px;
+  color: #4f7f99;
+}
+
+.summon-left {
+  position: absolute;
+  top: -9px;
+  right: -4px;
+  padding: 0 6px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.65rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.summon-hint {
+  margin: 0;
+  max-width: 170px;
+  padding: 4px 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+  box-shadow: var(--shadow);
+}

@@ -122,6 +122,7 @@ export function createInitialState(config = GAME_CONFIG) {
     event: null,
     lastEventEndedAt: -999,
     nextEventCheckAt: 0,
+    luckySummons: 0,
     banner: null,
     message: null,
     floaters: [],
@@ -301,6 +302,29 @@ function applyEvent(s, eventId, rng, config) {
     return true;
   }
   return false;
+}
+
+/**
+ * 能不能召喚招財貓；可以回傳 null，不行回傳原因：
+ * notPlaying（不在遊戲中）/ busy（已有事件進行中）/ limit（本局次數用完）/ tooLate（快打烊了）
+ */
+export function summonBlockReason(state, config = GAME_CONFIG) {
+  if (state.status !== 'playing') return 'notPlaying';
+  if (state.event) return 'busy';
+  if ((state.luckySummons ?? 0) >= config.luckySummon.maxPerRound) return 'limit';
+  if (config.duration - state.elapsed < config.events.quietLastSeconds) return 'tooLate';
+  return null;
+}
+
+/** 召喚招財貓（扣小魚乾由呼叫端負責）；不能召喚時回傳原 state */
+export function summonLuckyCat(state, rng = Math.random, config = GAME_CONFIG) {
+  if (summonBlockReason(state, config)) return state;
+  const s = draft(state);
+  if (!applyEvent(s, 'luckyCat', rng, config)) return state;
+  s.luckySummons = (s.luckySummons ?? 0) + 1;
+  setBanner(s, 'lucky', 'summonLucky', { sec: EVENTS.luckyCat.duration }, config);
+  s.effects.push({ type: 'summon' });
+  return s;
 }
 
 function updateEvents(s, rng, config) {

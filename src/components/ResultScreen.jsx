@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CatCharacter from './CatCharacter.jsx';
+import FishPill from './FishPill.jsx';
 import { Sparkle, UiIcon } from './art/SceneArt.jsx';
 import { useI18n } from '../i18n/index.js';
 
@@ -38,6 +39,7 @@ export default function ResultScreen({ result, onRestart, onHome }) {
 
   return (
     <div className="result-screen">
+      <FishPill className="result-fish" />
       <div className="result-confetti" aria-hidden="true">
         {CONFETTI.map((c, i) => (
           <Sparkle key={i} style={{ left: c.left, animationDelay: c.delay, width: c.size, height: c.size }} />

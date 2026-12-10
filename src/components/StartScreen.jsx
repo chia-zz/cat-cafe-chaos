@@ -1,6 +1,7 @@
 import CatCharacter from './CatCharacter.jsx';
 import IngredientIcon from './art/IngredientIcon.jsx';
 import PlayerBadge from './PlayerBadge.jsx';
+import FishPill from './FishPill.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { CafeBackdrop, LogoMark, LuckyCatArt, UiIcon } from './art/SceneArt.jsx';
 import { GAME_CONFIG } from '../utils/gameConfig.js';
@@ -77,10 +78,13 @@ export default function StartScreen({ highScore, soundOn, onToggleSound, onStart
       </ul>
 
       <div className="start-bottom">
-        <p className="best-score">
-          <UiIcon name="star" />
-          {t('start.best')} <strong>{highScore}</strong>
-        </p>
+        <div className="start-stats">
+          <p className="best-score">
+            <UiIcon name="star" />
+            {t('start.best')} <strong>{highScore}</strong>
+          </p>
+          <FishPill />
+        </div>
         <button type="button" className="btn btn-primary btn-start" onClick={onStart}>
           {t('start.start')}
         </button>

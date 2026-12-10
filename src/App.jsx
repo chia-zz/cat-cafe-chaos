@@ -2,10 +2,12 @@ import { useCallback, useState } from 'react';
 import StartScreen from './components/StartScreen.jsx';
 import GameScreen from './components/GameScreen.jsx';
 import ResultScreen from './components/ResultScreen.jsx';
+import ShopDialog from './components/ShopDialog.jsx';
+import { useShopOpen } from './utils/platformBridge.js';
 import { useAudio } from './hooks/useAudio.js';
 import { loadHighScore, loadSoundEnabled, saveHighScore, saveSoundEnabled } from './utils/storage.js';
 
-/** App 只負責畫面切換、音效設定與最高分；遊戲邏輯在 useGameEngine / gameLogic */
+/** App 只負責畫面切換、音效設定、最高分與儲值商店；遊戲邏輯在 useGameEngine / gameLogic */
 export default function App() {
   const [screen, setScreen] = useState('start');
   const [round, setRound] = useState(0);
@@ -13,6 +15,7 @@ export default function App() {
   const [highScore, setHighScore] = useState(loadHighScore);
   const [result, setResult] = useState(null);
   const audio = useAudio(soundOn);
+  const shopOpen = useShopOpen();
 
   const toggleSound = useCallback(() => {
     const next = !soundOn;
@@ -57,6 +60,8 @@ export default function App() {
         {screen === 'result' && result && (
           <ResultScreen result={result} onRestart={startGame} onHome={goHome} />
         )}
+        {/* 儲值商店：任何畫面的小魚乾膠囊都能打開；遊戲中只能從暫停選單開，遊戲維持暫停 */}
+        {shopOpen && <ShopDialog />}
       </div>
     </main>
   );
