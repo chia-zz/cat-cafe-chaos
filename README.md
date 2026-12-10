@@ -16,6 +16,7 @@ npm run dev        # 開發伺服器
 npm test           # 執行自動化測試（Vitest）
 npm run build      # 產生 dist/
 npm run preview    # 預覽建置結果
+npm run build:android  # 產生給 APK 用的 dist-android/
 ```
 
 開發模式下網址加上 `?gallery`（例如 `http://localhost:5173/?gallery`）可以檢視所有貓咪表情、食材與餐點插畫。
@@ -130,7 +131,7 @@ npm run deploy
 
 ## 平台串接預留
 
-- **Android 套件名稱**：`com.testzzz.catcafechaos`（之後用 Capacitor 打包時使用；上傳過一次就不能再改）。
+- **Android 測試 APK**：`android/` 是 Kotlin + WebView 外殼（參照 mrt-squeeze），套件名稱 `com.testzzz.catcafechaos`（上傳過一次就不能再改）。`npm run build:android` 產生 `dist-android/` 整包放進 APK，由 GitHub Actions（`.github/workflows/android.yml`）打包，詳見 `docs/ANDROID.md`。
 - **玩家顯示區**：開始畫面右上角、暫停視窗會顯示目前玩家，預設為「訪客」。所有畫面都從 `src/utils/player.js` 讀取。
   - 測試：網址加上 `?player=名字`，例如 `http://localhost:5173/?player=Tester`。
   - 串接平台：SDK 取得身分後呼叫 `setPlayer({ name })`，畫面會自動更新。

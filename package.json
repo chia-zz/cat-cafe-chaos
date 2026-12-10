@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:android": "vite build --outDir dist-android",
     "preview": "vite preview",
     "predeploy": "npm test && npm run build",
     "deploy": "gh-pages -d dist",
