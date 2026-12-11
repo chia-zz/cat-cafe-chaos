@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 遊戲底色（global.css 的 --cream） -->
+    <!-- 遊戲底色（global.css 的 cream 變數） -->
     <color name="background">#FFF8EC</color>
     <color name="icon_background">#FFF8EC</color>
 </resources>
